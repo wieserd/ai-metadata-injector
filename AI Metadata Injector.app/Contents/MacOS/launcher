@@ -1,0 +1,11 @@
+#!/bin/bash
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+APP_ROOT="$( cd "$DIR/../../.." && pwd )"
+
+# Use system / conda python3 that has PIL installed
+PYTHON_BIN="/Users/dw2022/miniconda3/bin/python3"
+if [ ! -f "$PYTHON_BIN" ]; then
+    PYTHON_BIN="$(which python3)"
+fi
+
+exec "$PYTHON_BIN" "$APP_ROOT/app.py"
